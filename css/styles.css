@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    --bg-color: #f3f4f6;
+    --bg-color: #f6f7ff;
     --sidebar-bg: #ffffff;
     --card-bg: #ffffff;
     --text-primary: #1f2937;
@@ -12,8 +12,8 @@
     --secondary-gradient: linear-gradient(135deg, #00b894, #55efc4);
     --border-color: rgba(0, 0, 0, 0.06);
     --hover-bg: #f9fafb;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    --card-shadow: 0 10px 30px rgba(108, 92, 231, 0.04);
+    --shadow: 0 6px 24px rgba(76, 66, 180, 0.07);
+    --card-shadow: 0 16px 36px rgba(108, 92, 231, 0.14);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
