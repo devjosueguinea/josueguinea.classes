@@ -1,205 +1,114 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // ==========================================
-    // 1. INYECTAR CSS (Sin comentarios para evitar alertas en el editor)
-    // ==========================================
-    const menuStyles = document.createElement('style');
-    menuStyles.textContent = `
-.menu-toggle {
-    display: none;
-    position: fixed;
-    top: 15px;
-    left: 15px;
-    z-index: 1100;
-    background: #4f46e5;
-    color: white;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 1.5rem;
-    cursor: pointer;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
+(function () {
+    'use strict';
 
-.sidebar-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-}
+    const menuScriptUrl = document.currentScript && document.currentScript.src;
+    const portalRootUrl = menuScriptUrl ? new URL('../', menuScriptUrl) : new URL('./', window.location.href);
 
-@media (max-width: 768px) {
-    .menu-toggle {
-        display: block;
+    function portalUrl(path) {
+        return new URL(path, portalRootUrl).href;
     }
-    .sidebar-overlay.active {
-        display: block;
-        opacity: 1;
-        pointer-events: auto;
-    }
-    .sidebar {
-        position: fixed;
-        top: 0;
-        left: -280px;
-        width: 260px;
-        height: 100vh;
-        z-index: 1000;
-        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-    }
-    .sidebar.open {
-        left: 0;
-    }
-    .app-container {
-        padding-top: 70px;
-    }
-}
-    `;
-    document.head.appendChild(menuStyles);
 
-    // ==========================================
-    // 2. DEFINIR EL HTML DEL MENÚ
-    // ==========================================
-    const menuHTML = `
-    <!-- Botón Hamburguesa -->
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-        <i class="bi bi-list"></i>
-    </button>
+    document.addEventListener('DOMContentLoaded', function () {
+        const appContainer = document.querySelector('.app-container');
+        if (!appContainer || document.getElementById('sidebar')) return;
 
-    <!-- Overlay -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <aside class="sidebar" id="sidebar">
-        <a href="#" class="sidebar-logo">
-            <i class="bi bi-mortarboard-fill"></i>
-            <span>Portal Académico</span>
-        </a>
-        <ul class="sidebar-nav">
-            <li>
-                <a href="index.html" class="sidebar-link" id="link-index">
-                    <i class="bi bi-house-door-fill"></i>
-                    <span>Inicio</span>
-                </a>
-            </li>
-            <li>
-                <a href="materias.html" class="sidebar-link" id="link-materias">
-                    <i class="bi bi-grid-1x2-fill"></i>
-                    <span>Materias</span>
-                </a>
-            </li>
-            <li>
-                <a href="cursos.html" class="sidebar-link" id="link-cursos">
-                    <i class="bi bi-award-fill"></i>
-                    <span>Cursos</span>
-                </a>
-            </li>
-            <li>
-                <a href="clases/redcom/redes-comunicaciones.html" class="sidebar-link" id="link-redes">
-                    <i class="bi bi-wifi"></i>
-                    <span>Redes de Comunicaciones</span>
-                </a>
-            </li>
-            <li>
-                <a href="clases/bdr/bases-datos-relacionales.html" class="sidebar-link" id="link-bdr">
-                    <i class="bi bi-database-fill"></i>
-                    <span>Bases de Datos I (SQL)</span>
-                </a>
-            </li>
-            <li>
-                <a href="clases/bd2/bases-datos-ii.html" class="sidebar-link" id="link-bd2">
-                    <i class="bi bi-database"></i>
-                    <span>Bases de Datos II (noSQL)</span>
-                </a>
-            </li>
-            <li>
-                <a href="#" class="sidebar-link" id="link-so">
-                    <i class="bi bi-cpu"></i>
-                    <span>Sistemas Operativos</span>
-                </a>
-            </li>
-            <li>
-                <a href="clases/ads/ads.html" class="sidebar-link" id="link-ads">
-                    <i class="bi bi-diagram-3"></i>
-                    <span>Análisis y Diseño de Sistemas</span>
-                </a>
-            </li>
-            <li>
-                <a href="clases/poo/programacion-orientada-objetos.html" class="sidebar-link" id="link-poo">
-                    <i class="bi bi-code-slash"></i>
-                    <span>Prog Orientada a Objetos (POO)</span>
-                </a>
-            </li>
-        </ul>
-    </aside>
-    `;
-
-    // Buscamos el contenedor principal de la app
-    const appContainer = document.querySelector('.app-container');
-
-    if (appContainer) {
-        // Inyectamos el menú
-        appContainer.insertAdjacentHTML('afterbegin', menuHTML);
-
-        // ==========================================
-        // 3. COMPORTAMIENTO DEL MENÚ HAMBURGUESA
-        // ==========================================
-        const sidebar = document.getElementById('sidebar');
-        const menuToggle = document.getElementById('menuToggle');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-
-        if (sidebar && menuToggle && sidebarOverlay) {
-            menuToggle.addEventListener('click', () => {
-                sidebar.classList.toggle('open');
-                sidebarOverlay.classList.toggle('active');
-
-                const icon = menuToggle.querySelector('i');
-                if (sidebar.classList.contains('open')) {
-                    icon.className = 'bi bi-x-lg';
-                } else {
-                    icon.className = 'bi bi-list';
-                }
-            });
-
-            sidebarOverlay.addEventListener('click', () => {
-                sidebar.classList.remove('open');
-                sidebarOverlay.classList.remove('active');
-                menuToggle.querySelector('i').className = 'bi bi-list';
-            });
-        }
-
-        // ==========================================
-        // 4. LÓGICA DE RUTAS Y CLASE ACTIVA
-        // ==========================================
-        const currentPath = window.location.pathname;
-        const links = appContainer.querySelectorAll('.sidebar-link');
-
-        const depth = (currentPath.match(/\//g) || []).length;
-        if (depth > 1) {
-            links.forEach(link => {
-                const href = link.getAttribute('href');
-                if (href && href !== '#') {
-                    const stepsBack = "../".repeat(depth - 1);
-                    link.setAttribute('href', stepsBack + href);
-                }
-            });
-        }
-
-        links.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href && href !== '#') {
-                const pageName = href.split('/').pop();
-                if (currentPath.endsWith(pageName)) {
-                    link.classList.add('active');
-                } else {
-                    link.classList.remove('active');
-                }
+        const menuStyles = document.createElement('style');
+        menuStyles.textContent = `
+            .menu-toggle {
+                display: grid; place-items: center; position: static; z-index: 1101;
+                width: 48px; height: 48px; color: white; background: #4f46e5;
+                border: 0; border-radius: 10px; font-size: 1.5rem;
+                flex: 0 0 48px; align-self: flex-start; cursor: pointer;
+                box-shadow: 0 4px 12px rgba(0,0,0,.16);
+                transition: background-color .2s ease, transform .2s ease;
             }
+            .menu-toggle.is-floating { position: fixed; top: 15px; left: 15px; }
+            .menu-toggle:hover { background: #4338ca; transform: translateY(-1px); }
+            .sidebar {
+                position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
+                z-index: 1000; transition: left .2s ease; box-shadow: 2px 0 14px rgba(0,0,0,.16);
+            }
+            .sidebar.open { left: 0; }
+            .main-content { transition: margin-left .2s ease; }
+            @media (min-width: 769px) {
+                .app-container.menu-open .main-content { margin-left: 280px; }
+            }
+            .sidebar-overlay {
+                display: none; position: fixed; inset: 0; z-index: 999;
+                background: rgba(0,0,0,.55);
+            }
+            @media (max-width: 768px) {
+                .sidebar-overlay.active { display: block; }
+                .app-container.menu-open .menu-toggle {
+                    position: fixed; top: 15px; left: 210px;
+                }
+                .app-container.menu-open .sidebar-logo { padding-right: 48px; }
+            }
+        `;
+        document.head.appendChild(menuStyles);
+
+        const links = [
+            ['index.html', 'bi-house-door-fill', 'Inicio'],
+            ['materias.html', 'bi-collection-fill', 'Biblioteca de clases'],
+            ['cursos.html', 'bi-award-fill', 'Cursos y talleres'],
+            ['https://ricardodepaz.dev/', 'bi-box-arrow-up-right', 'Sitio de apoyo', true]
+        ];
+
+        const navigation = links.map(([path, icon, label, external]) => `
+            <li>
+                <a href="${external ? path : portalUrl(path)}" class="sidebar-link" data-page="${path}"
+                    ${external ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                    <i class="bi ${icon}" aria-hidden="true"></i><span>${label}</span>
+                </a>
+            </li>`).join('');
+
+        appContainer.insertAdjacentHTML('afterbegin', `
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú"
+                aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+            <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+                <a href="${portalUrl('index.html')}" class="sidebar-logo">
+                    <i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Portal Académico</span>
+                </a>
+                <ul class="sidebar-nav">${navigation}</ul>
+            </aside>`);
+
+        const sidebar = document.getElementById('sidebar');
+        const toggle = document.getElementById('menuToggle');
+        const overlay = document.getElementById('sidebarOverlay');
+        const pageHeader = appContainer.querySelector('.header-top');
+
+        if (pageHeader) {
+            pageHeader.insertAdjacentElement('afterbegin', toggle);
+        } else {
+            toggle.classList.add('is-floating');
+        }
+
+        function setMenuState(isOpen) {
+            sidebar.classList.toggle('open', isOpen);
+            appContainer.classList.toggle('menu-open', isOpen);
+            overlay.classList.toggle('active', isOpen);
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            toggle.querySelector('i').className = isOpen ? 'bi bi-x-lg' : 'bi bi-list';
+        }
+
+        toggle.addEventListener('click', function () {
+            setMenuState(!sidebar.classList.contains('open'));
         });
-    }
-});
+        overlay.addEventListener('click', () => setMenuState(false));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') setMenuState(false);
+        });
+
+        setMenuState(window.matchMedia('(min-width: 769px)').matches);
+
+        const currentPath = decodeURIComponent(window.location.pathname).replace(/\\/g, '/').toLowerCase();
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            const target = link.dataset.page.toLowerCase();
+            const active = currentPath.endsWith(`/${target}`) || currentPath.endsWith(target);
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'page');
+        });
+    });
+})();

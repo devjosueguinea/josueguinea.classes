@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/library.css">
     <style>
         .concept-card { background:var(--card-bg); border:1px solid var(--border-color); border-radius:16px; padding:22px; height:100%; transition:transform .25s,box-shadow .25s; }
         .concept-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
@@ -101,7 +102,7 @@ Switch(config-if-range)# shutdown</code></pre></div>
         </div>
     </main></div>
     <footer class="text-center py-4" style="background-color:var(--sidebar-bg);border-top:1px solid var(--border-color);color:var(--text-secondary);"><p class="mb-0" style="font-size:.9rem;">&copy; 2026 - Msc. Josue A. Guinea Henríquez. Redes de Comunicaciones</p></footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script><script src="../../js/menuredes.js"></script><script src="../../js/menu.js"></script><script src="../../js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script><script src="../../js/menu.js"></script><script src="../../js/main.js"></script>
     <script>
         const expected=['enable','configure terminal','hostname SW-LAN-01','enable secret Redes2026','end','copy running-config startup-config']; let step=0; const terminal=document.getElementById('terminal-output'); const feedback=document.getElementById('lab-feedback');
         const prompts=['Switch>','Switch#','Switch(config)#','SW-LAN-01(config)#','SW-LAN-01(config)#','SW-LAN-01#'];
@@ -110,5 +111,7 @@ Switch(config-if-range)# shutdown</code></pre></div>
         document.querySelectorAll('.toggle-exercise').forEach(button=>button.addEventListener('click',()=>{const solution=document.getElementById(button.dataset.target);const visible=solution.classList.toggle('show');button.innerHTML=visible?'<i class="bi bi-eye-slash-fill me-1"></i> Ocultar solución':'<i class="bi bi-eye-fill me-1"></i> Ver solución';}));
         document.getElementById('evaluate-quiz').addEventListener('click',()=>{const answers={q1:'b',q2:'a',q3:'b',q4:'a',q5:'c'};let score=0;for(const [q,a] of Object.entries(answers)){if(document.querySelector('input[name="'+q+'"]:checked')?.value===a)score++;}const result=document.getElementById('quiz-result');result.textContent='Resultado: '+score+' / 5';result.className='fw-bold ms-3 '+(score>=4?'text-success':score>=3?'text-warning':'text-danger');});
     </script>
+    <script src="../../js/classes-data.js"></script>
+    <script src="../../js/class-library.js"></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descripción breve de la clase.">
+    <title>Ejemplo de nueva clase - Portal Académico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/library.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <main class="main-content" id="contenido-principal">
+            <header class="header-top">
+                <a href="../materias.html" class="btn btn-light">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Biblioteca
+                </a>
+                <button class="theme-toggle" id="theme-toggle-btn" type="button" aria-label="Cambiar tema">
+                    <i class="bi bi-moon-fill" id="theme-icon" aria-hidden="true"></i>
+                </button>
+            </header>
+
+            <!-- El encabezado con título, descripción, tema y duración se genera desde classes-data.js. -->
+            <article class="class-content-wrapper">
+                <section class="mb-5" aria-labelledby="objetivos-title">
+                    <h2 id="objetivos-title">Objetivos de aprendizaje</h2>
+                    <ul>
+                        <li>Describe qué podrá hacer el estudiante al finalizar.</li>
+                        <li>Usa objetivos concretos y observables.</li>
+                    </ul>
+                </section>
+
+                <section class="mb-5" aria-labelledby="explicacion-title">
+                    <h2 id="explicacion-title">Explicación</h2>
+                    <p>Presenta el concepto con lenguaje claro. Divide el contenido extenso en secciones y usa listas
+                        cuando ayuden a comprenderlo.</p>
+                </section>
+
+                <section class="mb-5" aria-labelledby="ejemplo-title">
+                    <h2 id="ejemplo-title">Ejemplo</h2>
+                    <div class="card-objetivos">
+                        <p class="mb-0">Incluye aquí un ejemplo resuelto y explica por qué funciona.</p>
+                    </div>
+                </section>
+
+                <section class="mb-5" aria-labelledby="ejercicios-title">
+                    <h2 id="ejercicios-title">Ejercicios</h2>
+                    <ol>
+                        <li>Agrega una actividad breve para comprobar la idea principal.</li>
+                        <li>Agrega una actividad de aplicación.</li>
+                    </ol>
+                </section>
+
+                <section aria-labelledby="recursos-title">
+                    <h2 id="recursos-title">Recursos</h2>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/es/" rel="noopener noreferrer">Ejemplo de recurso
+                                externo</a></li>
+                    </ul>
+                </section>
+            </article>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/classes-data.js"></script>
+    <script src="../js/class-library.js"></script>
+</body>
+
+</html>

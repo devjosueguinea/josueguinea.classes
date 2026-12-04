@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
     <!-- CSS General de la Plantilla -->
     <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/library.css">
 
     <!-- CSS Integrado para Componentes de la Clase -->
     <style>
@@ -512,19 +513,19 @@
                     </a>
                 </li>
                 <li>
-                    <a href="../bdr/bases-datos-relacionales.html" class="sidebar-link">
+                    <a href="../../materias.html" class="sidebar-link">
                         <i class="bi bi-database-fill"></i>
                         <span>Bases de Datos Rel.</span>
                     </a>
                 </li>
                 <li>
-                    <a href="analisis-diseno-sistemas.html" class="sidebar-link active">
+                    <a href="ads.html" class="sidebar-link active">
                         <i class="bi bi-diagram-3"></i>
                         <span>Análisis y Diseño</span>
                     </a>
                 </li>
                 <li>
-                    <a href="../poo/programacion-orientada-objetos.html" class="sidebar-link">
+                    <a href="../../materias.html" class="sidebar-link">
                         <i class="bi bi-code-slash"></i>
                         <span>Prog. Objetos (POO)</span>
                     </a>
@@ -1065,66 +1066,6 @@
         </main>
     </div>
 
-    <!-- Menú Flotante de Clases de la materia -->
-    <div class="class-floating-sidebar" id="class-floating-sidebar">
-        <div class="sidebar-floating-header d-flex justify-content-between align-items-center p-3 border-bottom">
-            <h6 class="text-muted fw-bold mb-0"
-                style="font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Clases Disponibles</h6>
-            <button type="button" class="btn-close" id="close-floating-sidebar-btn" aria-label="Close"
-                style="font-size: 0.8rem;"></button>
-        </div>
-        <div class="class-floating-sidebar-content p-3">
-            <ul class="class-list list-unstyled d-flex flex-column gap-2">
-                <li>
-                    <a href="clase1.html"
-                        class="class-item active text-decoration-none d-flex align-items-center gap-2 p-2 rounded">
-                        <i class="bi bi-journal-text text-danger"></i>
-                        <span class="class-item-text text-dark" title="Clase 1: Introducción y SDLC">Clase 1:
-                            Introducción y SDLC</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="clase2.html"
-                        class="class-item text-decoration-none d-flex align-items-center gap-2 p-2 rounded">
-                        <i class="bi bi-journal-text"></i>
-                        <span class="class-item-text text-muted" title="Clase 2: Requisitos y Casos de Uso">Clase 2:
-                            Requisitos y Casos de Uso</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="clase3.html"
-                        class="class-item text-decoration-none d-flex align-items-center gap-2 p-2 rounded">
-                        <i class="bi bi-journal-text"></i>
-                        <span class="class-item-text text-muted" title="Clase 3: Diagramas de Clases">Clase 3: Diagramas
-                            de Clases</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="clase4.html"
-                        class="class-item text-decoration-none d-flex align-items-center gap-2 p-2 rounded">
-                        <i class="bi bi-journal-text"></i>
-                        <span class="class-item-text text-muted" title="Clase 4: Diagramas de Secuencia">Clase 4:
-                            Diagramas de Secuencia</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="clase5.html"
-                        class="class-item text-decoration-none d-flex align-items-center gap-2 p-2 rounded">
-                        <i class="bi bi-journal-text"></i>
-                        <span class="class-item-text text-muted" title="Clase 5: Arquitectura">Clase 5:
-                            Arquitectura</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Botón Flotante (FAB) -->
-    <button type="button" class="class-fab-btn" id="class-fab-btn">
-        <i class="bi bi-journal-bookmark-fill"></i>
-        <span>Ver Clases</span>
-    </button>
-
     <!-- Footer -->
     <footer class="text-center py-4"
         style="background-color: var(--sidebar-bg); border-top: 1px solid var(--border-color); color: var(--text-secondary);">
@@ -1322,6 +1263,8 @@
         }
     </script>
 
+    <script src="../../js/classes-data.js"></script>
+    <script src="../../js/class-library.js"></script>
 </body>
 
 </html>
