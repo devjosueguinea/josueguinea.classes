@@ -12,103 +12,87 @@
     <!-- CSS Personalizado -->
     <link rel="stylesheet" href="css/styles.css">
     <style>
-        .portal-hero {
-            padding: 80px 20px;
-            text-align: center;
-            background: linear-gradient(135deg, rgba(108, 92, 231, 0.08) 0%, rgba(162, 155, 254, 0.05) 100%);
-            border-radius: 24px;
-            margin-bottom: 50px;
+        .welcome-portal-banner {
+            width: 100%;
+            padding: clamp(48px, 8vw, 88px) 20px;
+            color: white;
+            background: linear-gradient(135deg, #5b4de4 0%, #7668ef 52%, #9185f5 100%);
             position: relative;
             overflow: hidden;
-            border: 1px solid var(--border-color);
         }
 
-        .portal-hero::before {
+        .welcome-portal-banner::after {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(108, 92, 231, 0.05) 0%, transparent 70%);
+            width: 360px;
+            height: 360px;
+            top: -190px;
+            right: -80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
             pointer-events: none;
+        }
+
+        .welcome-portal-content {
+            width: min(1140px, 100%);
+            margin: 0 auto;
+            position: relative;
             z-index: 1;
         }
 
-        .portal-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 40px 30px;
-            height: 100%;
-            transition: var(--transition);
-            box-shadow: var(--shadow);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .welcome-portal-content h1 {
+            max-width: 780px;
+            margin-bottom: 16px;
+            font-size: clamp(2.2rem, 6vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
         }
 
-        .portal-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.12);
-            border-color: var(--primary);
+        .welcome-portal-content p {
+            max-width: 680px;
+            margin-bottom: 26px;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: clamp(1rem, 2vw, 1.18rem);
         }
 
-        .portal-icon {
-            width: 70px;
-            height: 70px;
-            border-radius: 18px;
-            display: flex;
+        .welcome-portal-link {
+            display: inline-flex;
+            min-height: 48px;
             align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            margin-bottom: 24px;
-            background: var(--primary-gradient);
-            color: white;
-            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.2);
-        }
-
-        .portal-icon.courses {
-            background: var(--secondary-gradient);
-            box-shadow: 0 8px 20px rgba(0, 184, 148, 0.2);
-        }
-
-        .portal-btn {
+            gap: 10px;
+            padding: 11px 22px;
+            color: #4f46e5;
+            background: white;
             border-radius: 12px;
-            padding: 12px 24px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(31, 41, 55, 0.16);
+        }
+
+        .welcome-portal-link:hover {
+            color: #3730a3;
+            transform: translateY(-2px);
+        }
+
+        .nav-support-link {
+            border-radius: 12px;
+            padding: 10px 16px;
             font-weight: 600;
             transition: var(--transition);
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             justify-content: center;
-            width: 100%;
-            margin-top: 20px;
             text-decoration: none;
-        }
-
-        .portal-btn-primary {
-            background: var(--primary-gradient);
-            color: white;
-            border: none;
-        }
-
-        .portal-btn-primary:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-            color: white;
-        }
-
-        .portal-btn-secondary {
             background: var(--secondary-gradient);
             color: white;
-            border: none;
+            box-shadow: 0 5px 14px rgba(0, 184, 148, 0.2);
         }
 
-        .portal-btn-secondary:hover {
+        .nav-support-link:hover {
             opacity: 0.9;
-            transform: scale(1.02);
+            transform: translateY(-1px);
             color: white;
         }
 
@@ -152,7 +136,7 @@
 
         /* Estilos del Carrusel de Tecnologías */
         .tech-carousel-container {
-            max-width: 550px;
+            max-width: 420px;
             margin: 0 auto;
         }
 
@@ -160,7 +144,7 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 50px;
-            padding: 12px 30px;
+            padding: 8px 22px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -170,7 +154,7 @@
         }
 
         .tech-icon {
-            font-size: 1.6rem;
+            font-size: 1.25rem;
         }
 
         .carousel-control-prev-icon,
@@ -190,6 +174,12 @@
                 <span>JG Tech Academy</span>
             </a>
             <div class="d-flex align-items-center gap-3">
+                <a href="https://ricardodepaz.dev/" class="nav-support-link" target="_blank"
+                    rel="noopener noreferrer">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    <span class="d-none d-md-inline">Sitio de apoyo</span>
+                    <span class="visually-hidden d-md-none">Abrir sitio de apoyo</span>
+                </a>
                 <button class="theme-toggle" id="theme-toggle-btn" title="Cambiar tema">
                     <i class="bi bi-moon-fill" id="theme-icon"></i>
                 </button>
@@ -202,23 +192,25 @@
         </div>
     </nav>
 
-    <div class="container py-5">
-        <!-- Hero Section -->
-        <header class="portal-hero">
-            <div style="position: relative; z-index: 2; max-width: 800px; margin: 0 auto;">
-                <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 fs-6 rounded-pill"
-                    style="font-weight: 600;">Plataforma Virtual 2026</span>
-                <h1 class="display-4 fw-extrabold mb-3" style="letter-spacing: -1px; font-weight: 800;">Potencia tu
-                    Desarrollo Profesional</h1>
-                <p class="lead text-secondary mb-0">Bienvenido al espacio interactivo de estudio. Aquí puedes gestionar
-                    tu aprendizaje de asignaturas universitarias o expandir tus horizontes a través de cursos y
-                    certificaciones especializadas.</p>
-            </div>
-        </header>
+    <header class="welcome-portal-banner">
+        <div class="welcome-portal-content">
+            <p class="text-uppercase fw-semibold mb-2" style="letter-spacing: 0.1em; font-size: 0.82rem;">
+                Portal Académico
+            </p>
+            <h1>Bienvenido a tu espacio de aprendizaje</h1>
+            <p>Explora clases organizadas por materia y encuentra recursos para continuar aprendiendo de forma clara y
+                sencilla.</p>
+            <a href="materias.html" class="welcome-portal-link">
+                Explorar biblioteca <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </header>
 
+    <div class="container py-4">
         <!-- Carrusel Compacto de Tecnologías -->
-        <section class="my-4 text-center">
-            <p class="text-uppercase text-secondary fw-semibold mb-3" style="font-size: 0.8rem; letter-spacing: 1.2px;">
+        <section class="mt-0 mb-4 text-center">
+            <p class="text-uppercase text-secondary fw-semibold mb-2"
+                style="font-size: 0.72rem; letter-spacing: 1.1px;">
                 Tecnologías clave en nuestras materias
             </p>
             <div id="techCarousel" class="carousel slide tech-carousel-container" data-bs-ride="carousel"
@@ -268,61 +260,6 @@
                 </button>
             </div>
         </section>
-
-        <!-- Selector de Acceso (Materias o Cursos) -->
-        <main class="row g-4 justify-content-center my-5">
-            <!-- Tarjeta Materias -->
-            <div class="col-md-6 col-lg-5">
-                <div class="portal-card">
-                    <div>
-                        <div class="portal-icon">
-                            <i class="bi bi-book-half"></i>
-                        </div>
-                        <h3 class="fw-bold mb-3">Biblioteca de Clases</h3>
-                        <p class="text-secondary" style="font-size: 0.95rem; line-height: 1.6;">
-                            Encuentra clases organizadas por tema, consulta sus objetivos y ejercicios, y avanza con
-                            una navegación sencilla entre cada lección.
-                        </p>
-                        <ul class="list-unstyled d-flex flex-column gap-2 my-4 text-secondary"
-                            style="font-size: 0.9rem;">
-                            <li><i class="bi bi-check2-circle text-primary me-2"></i>Redes de Comunicaciones</li>
-                            <li><i class="bi bi-check2-circle text-primary me-2"></i>Bases de Datos NoSQL</li>
-                            <li><i class="bi bi-check2-circle text-primary me-2"></i>Análisis y Diseño de Sistemas</li>
-                        </ul>
-                    </div>
-                    <a href="materias.html" class="portal-btn portal-btn-primary">
-                        <span>Explorar Clases</span>
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Tarjeta Sitio de Apoyo -->
-            <div class="col-md-6 col-lg-5">
-                <div class="portal-card">
-                    <div>
-                        <div class="portal-icon courses">
-                            <i class="bi bi-box-arrow-up-right"></i>
-                        </div>
-                        <h3 class="fw-bold mb-3">Sitio de Apoyo</h3>
-                        <p class="text-secondary" style="font-size: 0.95rem; line-height: 1.6;">
-                            Visita ricardodepaz.dev como recurso complementario para continuar consultando contenido
-                            fuera de esta plataforma educativa.
-                        </p>
-                        <ul class="list-unstyled d-flex flex-column gap-2 my-4 text-secondary"
-                            style="font-size: 0.9rem;">
-                            <li><i class="bi bi-check2-circle text-success me-2"></i>Recurso externo de apoyo</li>
-                            <li><i class="bi bi-check2-circle text-success me-2"></i>Se abre en una pestaña nueva</li>
-                        </ul>
-                    </div>
-                    <a href="https://ricardodepaz.dev/" class="portal-btn portal-btn-secondary" target="_blank"
-                        rel="noopener noreferrer">
-                        <span>Visitar sitio de apoyo</span>
-                        <i class="bi bi-box-arrow-up-right"></i>
-                    </a>
-                </div>
-            </div>
-        </main>
 
         <!-- Información sobre la Plataforma -->
         <section class="my-5">

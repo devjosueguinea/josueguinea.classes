@@ -7,6 +7,41 @@
  *
  * `duration: "auto"` calcula el tiempo de lectura desde el contenido real.
  */
+window.SUBJECT_LIBRARY = [
+    {
+        name: 'Redes de Comunicaciones',
+        description: 'Fundamentos de conectividad, direccionamiento, modelos de red y configuración de dispositivos.'
+    },
+    {
+        name: 'Administración de Servidores',
+        description: 'Configuración, mantenimiento, seguridad y supervisión de servidores y sus servicios.'
+    },
+    {
+        name: 'Sistemas Operativos',
+        description: 'Procesos, memoria, almacenamiento, sistemas de archivos y administración de recursos.'
+    },
+    {
+        name: 'Bases de Datos SQL',
+        description: 'Modelado relacional, consultas SQL, normalización, transacciones y gestión de datos.'
+    },
+    {
+        name: 'Bases de Datos II',
+        description: 'Bases de datos NoSQL, MongoDB, Cassandra, distribución y modelado orientado a consultas.'
+    },
+    {
+        name: 'Programación Orientada a Objetos',
+        description: 'Clases, objetos, encapsulación, herencia, polimorfismo y diseño modular de programas.'
+    },
+    {
+        name: 'Análisis y Diseño de Sistemas',
+        description: 'Requisitos, ciclos de vida, modelado UML y diseño estructurado de soluciones informáticas.'
+    },
+    {
+        name: 'Arquitectura de Software',
+        description: 'Principios, patrones, componentes y decisiones para crear sistemas mantenibles y escalables.'
+    }
+];
+
 window.CLASS_LIBRARY = [
     {
         title: 'Introducción a las Redes y Cisco',

@@ -50,7 +50,6 @@
         const links = [
             ['index.html', 'bi-house-door-fill', 'Inicio'],
             ['materias.html', 'bi-collection-fill', 'Biblioteca de clases'],
-            ['cursos.html', 'bi-award-fill', 'Cursos y talleres'],
             ['https://ricardodepaz.dev/', 'bi-box-arrow-up-right', 'Sitio de apoyo', true]
         ];
 

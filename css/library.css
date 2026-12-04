@@ -65,6 +65,41 @@ select:focus-visible,
     grid-template-columns: minmax(240px, 1fr) auto;
 }
 
+.subject-letter-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.subject-letter-button {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 8px 13px;
+    color: var(--text-secondary);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.subject-letter-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.subject-letter-button.active {
+    color: white;
+    background: var(--primary-gradient);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.25);
+}
+
 .subject-choice-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -73,7 +108,7 @@ select:focus-visible,
 
 .subject-choice-card {
     display: grid;
-    min-height: 132px;
+    min-height: 185px;
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 18px;
     align-items: center;
@@ -108,7 +143,7 @@ select:focus-visible,
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 5px;
+    gap: 7px;
 }
 
 .subject-choice-content strong {
@@ -119,6 +154,12 @@ select:focus-visible,
 .subject-choice-content small {
     color: var(--text-secondary);
     font-size: 0.92rem;
+}
+
+.subject-choice-description {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.45;
 }
 
 .subject-choice-arrow {
@@ -233,7 +274,7 @@ select:focus-visible,
 }
 
 .class-reading-header {
-    width: min(1000px, 100%);
+    width: min(1280px, 100%);
     margin: 0 auto 28px;
     padding: clamp(24px, 5vw, 44px);
     background: var(--card-bg);
@@ -309,13 +350,13 @@ main > .container-fluid li {
 }
 
 .class-content-wrapper {
-    width: min(1000px, 100%);
+    width: min(1280px, 100%);
     margin-inline: auto;
 }
 
 .class-page-navigation {
     display: grid;
-    width: min(1000px, 100%);
+    width: min(1280px, 100%);
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 16px;
     align-items: stretch;

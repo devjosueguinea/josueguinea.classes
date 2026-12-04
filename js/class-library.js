@@ -5,6 +5,7 @@
     const publicClasses = allClasses
         .filter(item => item.published)
         .sort((a, b) => a.topic.localeCompare(b.topic, 'es') || a.order - b.order);
+    const configuredSubjects = Array.isArray(window.SUBJECT_LIBRARY) ? window.SUBJECT_LIBRARY : [];
     const scriptUrl = document.currentScript && document.currentScript.src;
     const rootUrl = scriptUrl ? new URL('../', scriptUrl) : new URL('./', window.location.href);
 
@@ -59,29 +60,67 @@
         if (!catalog) return;
 
         const subjectSelection = document.getElementById('subject-selection');
+        const letterFilter = document.getElementById('subject-letter-filter');
         const subjectGrid = document.getElementById('subject-choice-grid');
         const classSelection = document.getElementById('class-selection');
         const selectedSubjectTitle = document.getElementById('selected-subject-title');
         const backButton = document.getElementById('back-to-subjects');
         const search = document.getElementById('class-library-search');
+        const toolbar = search.closest('.library-toolbar');
         const count = document.getElementById('class-library-count');
         const empty = document.getElementById('class-library-empty');
-        const topics = [...new Set(publicClasses.map(item => item.topic))];
+        const subjects = (configuredSubjects.length
+            ? configuredSubjects
+            : [...new Set(publicClasses.map(item => item.topic))].map(name => ({ name, description: '' })))
+            .slice()
+            .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
         let selectedTopic = '';
         let lastSubjectButton = null;
+        let selectedLetter = '';
 
-        subjectGrid.innerHTML = topics.map(name => {
-            const total = publicClasses.filter(item => item.topic === name).length;
-            return `
-                <button class="subject-choice-card" type="button" data-topic="${escapeHtml(name)}">
-                    <span class="subject-choice-icon"><i class="bi bi-book-half" aria-hidden="true"></i></span>
-                    <span class="subject-choice-content">
-                        <strong>${escapeHtml(name)}</strong>
-                        <small>${total} ${total === 1 ? 'clase publicada' : 'clases publicadas'}</small>
-                    </span>
-                    <i class="bi bi-arrow-right subject-choice-arrow" aria-hidden="true"></i>
-                </button>`;
-        }).join('');
+        const availableLetters = [...new Set(subjects.map(subject => normalize(subject.name).charAt(0).toUpperCase()))]
+            .sort((a, b) => a.localeCompare(b, 'es'));
+
+        letterFilter.innerHTML = `
+            <button class="subject-letter-button active" type="button" data-letter="" aria-pressed="true">Todas</button>
+            ${availableLetters.map(letter => `
+                <button class="subject-letter-button" type="button" data-letter="${letter}" aria-pressed="false">
+                    ${letter}
+                </button>`).join('')}`;
+
+        function renderSubjects() {
+            const visibleSubjects = selectedLetter
+                ? subjects.filter(subject => normalize(subject.name).charAt(0).toUpperCase() === selectedLetter)
+                : subjects;
+
+            subjectGrid.innerHTML = visibleSubjects.map(subject => {
+                const total = publicClasses.filter(item => item.topic === subject.name).length;
+                return `
+                    <button class="subject-choice-card" type="button" data-topic="${escapeHtml(subject.name)}">
+                        <span class="subject-choice-icon"><i class="bi bi-book-half" aria-hidden="true"></i></span>
+                        <span class="subject-choice-content">
+                            <strong>${escapeHtml(subject.name)}</strong>
+                            <span class="subject-choice-description">${escapeHtml(subject.description)}</span>
+                            <small>${total} ${total === 1 ? 'clase publicada' : 'clases publicadas'}</small>
+                        </span>
+                        <i class="bi bi-arrow-right subject-choice-arrow" aria-hidden="true"></i>
+                    </button>`;
+            }).join('');
+        }
+
+        renderSubjects();
+
+        letterFilter.addEventListener('click', event => {
+            const button = event.target.closest('.subject-letter-button');
+            if (!button) return;
+            selectedLetter = button.dataset.letter;
+            letterFilter.querySelectorAll('.subject-letter-button').forEach(item => {
+                const active = item === button;
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-pressed', String(active));
+            });
+            renderSubjects();
+        });
 
         function update() {
             const query = normalize(search.value.trim());
@@ -105,6 +144,10 @@
             `).join('');
 
             count.textContent = `${filtered.length} ${filtered.length === 1 ? 'clase' : 'clases'}`;
+            const topicHasClasses = publicClasses.some(item => item.topic === selectedTopic);
+            empty.textContent = topicHasClasses
+                ? 'No hay clases que coincidan con la búsqueda. Prueba con otra palabra.'
+                : 'Las clases de esta materia se publicarán próximamente.';
             empty.hidden = filtered.length !== 0;
         }
 
@@ -113,6 +156,7 @@
             lastSubjectButton = button;
             search.value = '';
             selectedSubjectTitle.textContent = topicName;
+            toolbar.hidden = !publicClasses.some(item => item.topic === topicName);
             subjectSelection.hidden = true;
             classSelection.hidden = false;
             update();
